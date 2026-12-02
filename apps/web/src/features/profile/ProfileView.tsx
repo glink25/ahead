@@ -15,6 +15,8 @@ import { clearLocalData } from '../../lib/clear-local-data'
 export function ProfileView() {
   useFeatureTranslations('settings')
   const { t, i18n } = useTranslation()
+  const isChinese = i18n.resolvedLanguage?.startsWith('zh')
+  const linkAi = isChinese ? 'https://www.linkai.work' : 'https://www.linkai.work/en'
   const labels = {
   local: t('messages.on_this_device_only'),
   pending: t('messages.waiting_to_sync'),
@@ -206,6 +208,12 @@ export function ProfileView() {
            {t('messages.experimental_settings')} <ChevronRight />
         </Link>
       </div>
+      <nav className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-muted">
+        <a className="hover:underline" href={`${linkAi}/ahead`} target="_blank" rel="noopener">
+          {isChinese ? '了解 Ahead' : 'About Ahead'}
+        </a>
+        <a className="hover:underline" href={linkAi} target="_blank" rel="noopener">Link AI</a>
+      </nav>
     </section>
   )
 }
